@@ -1,0 +1,307 @@
+{
+	"$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+	"version": 1,
+	"newProjectRoot": "projects",
+	"projects": {
+		"sample-host": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "projects/sample-host",
+			"sourceRoot": "projects/sample-host/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"namedChunks": true,
+						"outputPath": "dist/sample-host",
+						"index": "projects/sample-host/src/index.html",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "projects/sample-host/tsconfig.app.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-host/public",
+								"output": "."
+							}
+						],
+						"styles": [
+							"projects/sample-host/src/styles.css"
+						],
+						"scripts": [],
+						"main": "projects/sample-host/src/main.ts",
+						"extraWebpackConfig": "projects/sample-host/webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kB",
+									"maximumError": "1MB"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "4kB",
+									"maximumError": "8kB"
+								}
+							],
+							"outputHashing": "all",
+							"extraWebpackConfig": "projects/sample-host/webpack.prod.config.js"
+						},
+						"development": {
+							"optimization": false,
+							"extractLicenses": false,
+							"sourceMap": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"production": {
+							"buildTarget": "sample-host:build:production",
+							"extraWebpackConfig": "projects/sample-host/webpack.prod.config.js"
+						},
+						"development": {
+							"buildTarget": "sample-host:build:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4200,
+						"publicHost": "http://localhost:4200",
+						"extraWebpackConfig": "projects/sample-host/webpack.config.js"
+					}
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n"
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "projects/sample-host/tsconfig.spec.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-host/public"
+							}
+						],
+						"styles": [
+							"projects/sample-host/src/styles.css"
+						],
+						"scripts": []
+					}
+				}
+			}
+		},
+		"sample-remote-one": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "projects/sample-remote-one",
+			"sourceRoot": "projects/sample-remote-one/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"namedChunks": true,
+						"outputPath": "dist/sample-remote-one",
+						"index": "projects/sample-remote-one/src/index.html",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "projects/sample-remote-one/tsconfig.app.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-remote-one/public",
+								"output": "."
+							}
+						],
+						"styles": [
+							"projects/sample-remote-one/src/styles.css"
+						],
+						"scripts": [],
+						"main": "projects/sample-remote-one/src/main.ts",
+						"extraWebpackConfig": "projects/sample-remote-one/webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kB",
+									"maximumError": "1MB"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "4kB",
+									"maximumError": "8kB"
+								}
+							],
+							"outputHashing": "all",
+							"extraWebpackConfig": "projects/sample-remote-one/webpack.prod.config.js"
+						},
+						"development": {
+							"optimization": false,
+							"extractLicenses": false,
+							"sourceMap": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"production": {
+							"buildTarget": "sample-remote-one:build:production",
+							"extraWebpackConfig": "projects/sample-remote-one/webpack.prod.config.js"
+						},
+						"development": {
+							"buildTarget": "sample-remote-one:build:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4201,
+						"publicHost": "http://localhost:4201",
+						"extraWebpackConfig": "projects/sample-remote-one/webpack.config.js"
+					}
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n"
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "projects/sample-remote-one/tsconfig.spec.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-remote-one/public"
+							}
+						],
+						"styles": [
+							"projects/sample-remote-one/src/styles.css"
+						],
+						"scripts": []
+					}
+				}
+			}
+		},
+		"sample-remote-two": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "projects/sample-remote-two",
+			"sourceRoot": "projects/sample-remote-two/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"namedChunks": true,
+						"outputPath": "dist/sample-remote-two",
+						"index": "projects/sample-remote-two/src/index.html",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "projects/sample-remote-two/tsconfig.app.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-remote-two/public",
+								"output": "."
+							}
+						],
+						"styles": [
+							"projects/sample-remote-two/src/styles.css"
+						],
+						"scripts": [],
+						"main": "projects/sample-remote-two/src/main.ts",
+						"extraWebpackConfig": "projects/sample-remote-two/webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kB",
+									"maximumError": "1MB"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "4kB",
+									"maximumError": "8kB"
+								}
+							],
+							"outputHashing": "all",
+							"extraWebpackConfig": "projects/sample-remote-two/webpack.prod.config.js"
+						},
+						"development": {
+							"optimization": false,
+							"extractLicenses": false,
+							"sourceMap": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"production": {
+							"buildTarget": "sample-remote-two:build:production",
+							"extraWebpackConfig": "projects/sample-remote-two/webpack.prod.config.js"
+						},
+						"development": {
+							"buildTarget": "sample-remote-two:build:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4202,
+						"publicHost": "http://localhost:4202",
+						"extraWebpackConfig": "projects/sample-remote-two/webpack.config.js"
+					}
+				},
+				"extract-i18n": {
+					"builder": "@angular-devkit/build-angular:extract-i18n"
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "projects/sample-remote-two/tsconfig.spec.json",
+						"assets": [
+							{
+								"glob": "**/*",
+								"input": "projects/sample-remote-two/public"
+							}
+						],
+						"styles": [
+							"projects/sample-remote-two/src/styles.css"
+						],
+						"scripts": []
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,15 @@
+<h1>Hello, {{ title }}</h1>
+<p>Congratulations! Your app is running. 🎉</p>
+
+<dx-list
+  [dataSource]="dataSource"
+  [selectionMode]="'single'"
+  [showSelectionControls]="true"
+>
+</dx-list>
+
+<dx-data-grid [dataSource]="dataSource">
+  <dxi-column dataField="id"></dxi-column>
+</dx-data-grid>
+
+<router-outlet />
